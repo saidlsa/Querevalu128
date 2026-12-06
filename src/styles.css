@@ -56,25 +56,6 @@ header p {
   margin: 10px 0 25px;
 }
 
-header {
-  text-align: center;
-  padding: 50px 20px 30px;
-  background: linear-gradient(180deg, #1a0a2e, var(--bg));
-  border-bottom: 2px solid var(--neon-blue);
-}
-
-header h1 {
-  margin: 0;
-  font-size: 2.8rem;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-}
-
-header p {
-  font-size: 1.2rem;
-  margin: 10px 0 25px;
-}
  /*===== NAVIGATION ===== */
 nav {
   display: flex;
