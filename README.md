@@ -1,3 +1,43 @@
+
+# DJ Piero Campos — Parties and Events
+**CISW 128 — Final Project**
+
+## Application Name
+DJ Piero Campos Parties and Events
+
+## Description
+A website for DJ Piero Campos, a DJ who provides music, lights, sound, and entertainment for parties and events such as birthdays, quinceañeras, weddings, and corporate events. Visitors can learn about the DJ, watch his music videos, compare packages and prices, and book an event. Each booking is saved in a database, and it can be viewed, edited, or deleted at any time.
+
+## Additional Database Field
+**`event_package`** (`TEXT NOT NULL`): stores the package the client chooses for the event:
+- Basic Party
+- Premium Event
+- Wedding Package
+- Custom
+
+The value comes from a `<select>` element (`id="package_input"`) in `index.html`. `app.js` sends it to the Netlify Functions, which save it in the `items` table together with the event name (`title`).
+
+## Features
+- **Create:** add a booking with an event name and a package
+- **Read:** view all saved bookings with their package (they stay after refreshing the page)
+- **Update:** edit both the event name and the package
+- **Delete:** remove a booking and all its information
+- **Validation:** the event name and the package are required
+- **Light / Dark mode** button
+- **Music section** with embedded YouTube videos
+- **Packages & Prices** section with all services
+- **Responsive design** that works on desktop and mobile
+
+## Netlify URL
+https://querevalu128.netlify.app
+
+## Known Issues
+- There are no user accounts, so anyone with the link can add, edit, or delete bookings.
+- Editing uses the browser's `prompt()` boxes. To change the package, the user types a number (1–4).
+- Prices are in soles (S/.); transportation cost is not included.
+
+---------------------------------------------
+
 # CRUD Starter
 **CISW 128 — Talamantes**
 
