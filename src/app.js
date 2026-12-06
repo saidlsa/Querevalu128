@@ -8,7 +8,7 @@
 // "await" just means: wait for the server to answer before moving on.
 
 
-// READ: get all the items from the server and show them on the page
+// THEME: switch between light and dark mode
 
 function toggleTheme() {
   document.body.classList.toggle("light");
@@ -20,7 +20,7 @@ function toggleTheme() {
     button.textContent = "☀️ Light mode"; 
   }
 }
- 
+// ITEMS: add, edit, delete, and display items in the list
 async function loadItems() {
   const response = await fetch("/api/get-items"); /* Added a fetch request to get all items from the server and display them in the list */
   const items = await response.json();
@@ -32,7 +32,6 @@ async function loadItems() {
     list.innerHTML += `
       <li>
         <span>${item.title}</span>
-        <span>Package: ${item.event_package}</span>
         <button class="edit-button" onclick="editItem(${item.id})">Edit</button>
         <button class="delete-button" onclick="deleteItem(${item.id})">Delete</button>
         <span class="package">Package: ${item.event_package}</span>
@@ -45,7 +44,7 @@ async function loadItems() {
 // CREATE: add a new item using the text in the input box
 async function addItem() {
   const input = document.getElementById("title-input");
-  const title = input.value;
+  const title = input.value.trim(); /* Added a trim() method to remove any leading or trailing whitespace from the input value before sending it to the server */
   const packageInput = document.getElementById("package_input"); /* Added a new input field for the user to select a package for their event */
   const event_package = packageInput.value;
 
@@ -72,7 +71,7 @@ async function addItem() {
 // UPDATE: ask for a new title, then save it
 async function editItem(id) {
   const newTitle = prompt("Enter the new event name:");
-  if (newTitle === null || newTitle === "") { /* Added a check to ensure the new title is not empty or null before proceeding with the update */
+  if (newTitle === null || newTitle.trim() === "") { /* Added a check to ensure the new title is not empty or null before proceeding with the update */
     return;
   }
   const choice = prompt(
@@ -81,7 +80,7 @@ async function editItem(id) {
   if (choice === null) {
     return;
   }
-  const packages = ["Basic_Party", "Premium_Event", "Wedding_Package", "Custom"]; /* Added an array of package names corresponding to the user's choice, which will be used to update the event's package in the database */
+  const packages = ["Basic Party", "Premium Event", "Wedding Package", "Custom"]; /* Added an array of package names corresponding to the user's choice, which will be used to update the event's package in the database */
   const newPackage = packages[choice - 1]; /* Added a check to ensure the user's choice corresponds to a valid package, and if not, an alert is shown to prompt the user to choose a valid option */
 
   if (newPackage === undefined) {
